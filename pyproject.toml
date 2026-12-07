@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cerberqml"
+version = "0.1.0"
+description = "Variational data re-uploading and quantum reservoir protocols on Cerber.jax"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Marcin Płodzień"}]
+dependencies = ["cerberjax>=0.1.0", "jax", "numpy", "scikit-learn", "matplotlib", "optuna", "pandas"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+notebooks = ["jupyter", "pandas", "tabulate"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use CerberQML, please cite it as below."
+title: "CerberQML: quantum machine learning protocols on spin-1 qutrits"
+type: software
+authors:
+  - family-names: "Płodzień"
+    given-names: "Marcin"
+    orcid: "https://orcid.org/0000-0002-0835-1644"
+    affiliation: "Institute of Theoretical Physics, Jagiellonian University"
+repository-code: "https://github.com/MarcinPlodzien/Cerber.jax-QML"
+license: MIT
+version: "0.1.0"
+keywords:
+  - qutrit
+  - spin-1
+  - JAX
+  - quantum machine learning
+  - data re-uploading
+  - quantum reservoir computing
