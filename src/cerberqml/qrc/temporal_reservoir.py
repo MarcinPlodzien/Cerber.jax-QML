@@ -63,10 +63,10 @@ from typing import Sequence
 
 import jax
 import jax.numpy as jnp
-import jax.scipy.linalg
 import numpy as np
 
 from cerberjax import configuration
+from cerberjax import matrix_exponential
 from cerberjax import expectation_values
 from cerberjax import gates
 from cerberjax import lindblad_dynamics
@@ -171,7 +171,7 @@ def get_block_unitaries(parameters: dict, block_index: int, input_value: Array, 
                 gates.get_rotation_unitary("z", angles[1] + signal_angle),              # z pulse and signal commute
                 get_rotation_about_vector(angles[2] * unit_x + signal_angle * unit_z),
                 # quadratic gate and signal together (they do not commute); without Q_y: R_z(alpha_j4 + phi_B)
-                (jax.scipy.linalg.expm(-1j * (angles[3] * operators.F_Y @ operators.F_Y + signal_angle * operators.F_Z))
+                (matrix_exponential.expm(-1j * (angles[3] * operators.F_Y @ operators.F_Y + signal_angle * operators.F_Z))
                  if quadratic else gates.get_rotation_unitary("z", angles[3] + signal_angle))]
     input_angle = parameters["w"][block_index] * input_value + parameters["b"][block_index]    # the data enter here
     return [gates.get_rotation_unitary("y", input_angle),
